@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>River Escape Game</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/riverEscape.css">
+
+    </head>
+    <body>
+        <main class="river-escape-screen">
+            <header class="main-island-header">
+                <button onclick="window.location.href='island.html'">
+                    Back
+                </button>
+
+                <h1>TropiQuest - River Escape</h1>
+                <div id="gameControls" hidden>
+                    <button id="pauseBtn">⏸</button>
+                    <button id="restartBtn">↻</button>
+                </div>
+
+                <div class="coin-display">
+                    🪙 <span id="coinCount" class="coin-amount">500</span>
+                </div>
+            </header>
+            <div id="game-container">
+                <div id="gameOverlay">
+                    <h2 id="overlayTitle">River Escape</h2>
+
+                    <p id="overlayMessage">
+                        Use the arrow keys or on-screen buttons to move.
+                        Avoid the logs and survive as long as possible!
+                    </p>
+
+                    <p id="finalScore" hidden></p>
+                    <p id="highScore"></p>
+
+                    <button id="startPauseBtn">Start Game</button>
+                </div>
+            </div>
+            <div class="movementControlBtn" id="movementControls" hidden>
+                <button onpointerdown="moveup()" onpointerup="stopMove()">↑</button>
+                <button onpointerdown="movedown()" onpointerup="stopMove()">↓</button>
+                <button onpointerdown="moveright()" onpointerup="stopMove()">→</button>
+                <button onpointerdown="moveleft()" onpointerup="stopMove()">←</button>
+            </div>
+
+            
+        </main>
+        <script src="js/main.js"></script>
+        <Script src="js/seal.js"></Script>
+        <script src="js/highScore.js"></script>
+        <Script src="js/riverEscape.js"></Script>
+        
+    </body>
+</html>

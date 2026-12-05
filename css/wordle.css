@@ -1,0 +1,98 @@
+/* TURTLE WORDLE */
+
+.turtle-wordle-screen{
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    flex-direction: column;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        to bottom,
+        #87d8e8,
+        #c7edb0,
+        #63b75b
+    );
+    padding: 20px;
+
+}
+
+.turtle-wordle-screen .main-island-header {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#gameBoard{
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 10px;
+    margin: 20px auto;
+    max-width: fit-content;
+}
+
+.cell{
+    width: 60px;
+    height: 60px;
+    border: 2px solid #333;
+    text-align: center;
+    line-height: 60px;
+    font-size: 2em;
+    background-color: #f5fae9;
+    border-radius: 6px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.cell.correct{
+    background: #538d4e;
+    color: white;
+}
+
+.cell.semi-correct{
+    background: #b59f3b;
+    color: white;
+}
+
+.cell.incorrect{
+    background: #3a3a3c;
+    color: white;
+}
+
+@media(max-width:400px){
+    .cell{
+        width: 40px;
+        height: 40px;
+        border: 1px solid #333;
+        text-align: center;
+        line-height: 40px;
+        font-size: 1em;
+    }
+}
+
+#guessInput{
+    width: 180px;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    align-self: center;
+}
+.wordle-buttons{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#guessBtn, #restartBtn {
+    color: white;
+    background-color: #397b49;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    align-self: center;
+}
+
+#guessBtn:hover , #restartBtn:hover{
+    background-color: #285c35;
+}
