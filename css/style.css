@@ -1,81 +1,295 @@
-*{
+
+/* GENERAL STYLING */
+
+* {
     margin: 0;
-    padding:0;
+    padding: 0;
     box-sizing: border-box;
 }
 
-body{
+body {
     font-family: serif;
-    min-height: 100vh; 
+    min-height: 100vh;
 }
 
-.start-screen{
-    min-height: 100vh;
-    background-color: #006D2C;
+/* START SCREEN */
+
+.start-screen {
+    position: relative;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 70px 20px 40px;
     text-align: center;
-    padding: 30px;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    background: linear-gradient(to bottom, #80d9f5 0%, #c6f2f7 55%, #40b9d5 55%, #1596b8 100%);
+    overflow: hidden;
+    isolation: isolate;
 }
 
+/* BEACH AND WAVES */
 
-.game-title{
-    margin-bottom: 30px;
-    font-size: 30px;
-    color: white;
+.start-screen::before,
+.start-screen::after {
+    content: "";
+    position: absolute;
+    width: 150%;
+    left: -25%;
+    pointer-events: none;
+}
+
+.start-screen::before {
+    bottom: -100px;
+    height: 240px;
+    background: #f8dfa4;
+    border: 12px solid #d8f9f4;
+    border-radius: 50% 50% 0 0;
+    animation: beachWave 6s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+.start-screen::after {
+    bottom: -130px;
+    height: 230px;
+    background: #ffe9b7;
+    border-radius: 50% 50% 0 0;
+    z-index: -1;
+}
+
+@keyframes beachWave {
+    from { transform: translateX(-3%) translateY(0); }
+    to { transform: translateX(3%) translateY(-15px); }
+}
+
+/* GAME TITLE */
+
+.game-title {
+    position: relative;
+    z-index: 2;
+    margin: 0;
 }
 
 .game-title h1 {
-    font-size: 60px;
-    color: #ffe09b;
-    font-weight: bold;
+    font-size: clamp(38px, 6vw, 72px);
+    font-family: Georgia, serif;
+    color: #fff0b3;
+    background: linear-gradient(#c78b48, #99602d);
+    border: 5px solid #75451f;
+    border-radius: 22px;
+    padding: 12px 35px;
+    text-shadow: 3px 4px 0 #75451f;
+    box-shadow: 0 7px 0 #75451f;
 }
 
+.game-title p {
+    margin-top: 18px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #28676c;
+}
+
+/* START MENU */
+
 .start-game {
-    margin-top: 60px;
-    color: white;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 400px;
+    margin: 0;
+    padding: 25px 30px;
+    background: #fff5d8;
+    border: 3px solid #b48a51;
+    border-radius: 25px;
+    color: #654536;
+    box-shadow: 0 8px 0 #b48a51, 0 12px 25px rgba(0, 0, 0, 0.15);
 }
 
 .start-game h2 {
-    font-size: 30px;
+    font-size: clamp(20px, 3vw, 26px);
     margin-bottom: 10px;
 }
 
 .start-game p {
+    font-size: 15px;
     margin-bottom: 20px;
 }
 
 .start-buttons {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    width: 250px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
 }
 
 .start-buttons button {
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    font-size: 20px;
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #b88a42;
+    border-radius: 12px;
+    font-size: 18px;
     font-weight: bold;
+    font-family: inherit;
     cursor: pointer;
-    background-color: #ffe09b;
+    background: #ffe09b;
     color: #49351f;
+    box-shadow: 0 4px 0 #b88a42;
+    transition: 0.2s;
 }
 
 .start-buttons button:hover {
-    background-color: #f5c46a;
+    background: #ffcd70;
+    transform: translateY(-3px);
 }
 
-
-.guest-note {
-    font-size: 15px;
-    margin-top: 20px;
+.start-buttons button:active {
+    transform: translateY(3px);
+    box-shadow: none;
 }
 
-/* CHANGE LANGUANGE BUTTON */
+.start-game .guest-note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #94705b;
+    margin: 10px 0 0;
+}
+
+/* TROPICAL DECORATIONS */
+
+.start-decoration {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+.start-palm-left {
+    bottom: 8%;
+    left: 5%;
+    font-size: clamp(90px, 17vw, 250px);
+    transform: rotate(-12deg);
+}
+
+.start-palm-right {
+    bottom: 5%;
+    right: 5%;
+    font-size: clamp(90px, 15vw, 220px);
+    transform: rotate(10deg);
+}
+
+.start-cloud {
+    font-size: clamp(60px, 10vw, 130px);
+    animation: cloudFloat 8s ease-in-out infinite alternate;
+}
+
+.cloud-one {
+    top: 8%;
+    left: 8%;
+}
+
+.cloud-two {
+    top: 18%;
+    right: 10%;
+    animation-delay: -3s;
+}
+
+.start-coin {
+    font-size: clamp(30px, 4vw, 55px);
+    animation: coinFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 5px 3px #0002);
+}
+
+.coin-one {
+    top: 35%;
+    left: 22%;
+}
+
+.coin-two {
+    top: 45%;
+    right: 20%;
+    animation-delay: -1s;
+}
+
+.coin-three {
+    bottom: 20%;
+    left: 30%;
+    animation-delay: -2s;
+}
+
+@keyframes coinFloat {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-18px) rotate(10deg); }
+}
+
+@keyframes cloudFloat {
+    from { transform: translateX(-20px); }
+    to { transform: translateX(20px); }
+}
+
+/* MOBILE START SCREEN */
+
+@media (max-width: 600px) {
+    .start-screen {
+        gap: 20px;
+        padding: 80px 15px 30px;
+    }
+
+    .game-title h1 {
+        padding: 10px 20px;
+    }
+
+    .start-game {
+        max-width: 340px;
+        padding: 20px;
+    }
+
+    .start-decoration {
+        opacity: 0.65;
+    }
+
+    .start-buttons button {
+        font-size: 16px;
+        padding: 11px;
+    }
+}
+
+@media (max-height: 700px) and (min-width: 601px) {
+    .start-screen {
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .game-title h1 {
+        font-size: 48px;
+        padding: 8px 25px;
+    }
+
+    .game-title p {
+        margin-top: 12px;
+        font-size: 16px;
+    }
+
+    .start-game {
+        padding: 18px 25px;
+    }
+
+    .start-buttons button {
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .start-decoration,
+    .start-screen::before {
+        animation: none;
+    }
+}
+
+/* LANGUAGE SWITCHER */
+
 .corner-language {
     position: fixed;
     top: 20px;
@@ -106,56 +320,6 @@ body{
     color: white;
 }
 
-/* RESPONSIVE HEADER */
-
-.main-island-header {
-    width: 95%;
-    max-width: 1400px;
-    padding: 10px 15px;
-    gap: 15px;
-    flex-shrink: 0;
-    margin: 10px auto;
-}
-
-.main-island-header h1 {
-    flex: 1;
-    text-align: center;
-    font-size: clamp(18px, 2vw, 26px);
-    margin: 0;
-}
-
-.main-island-header .backpack-btn {
-    padding: 6px 12px;
-    font-size: 22px;
-}
-
-.coin-display {
-    white-space: nowrap;
-    padding: 8px 12px;
-}
-
-.header-right {
-    gap: 8px;
-}
-
-@media (max-width: 700px) {
-    .main-island-header {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        padding: 8px;
-    }
-
-    .main-island-header h1 {
-        font-size: 18px;
-    }
-
-    .header-right {
-        justify-content: center;
-    }
-}
-
-
 /* ACCOUNT PAGES - LOGIN AND SIGNUP */
 
 .account-screen {
@@ -163,12 +327,7 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(
-        to bottom,
-        #87d8e8,
-        #c7edb0,
-        #63b75b
-    );
+    background: linear-gradient(to bottom, #87d8e8, #c7edb0, #63b75b);
     padding: 20px;
 }
 
@@ -247,21 +406,20 @@ body{
     font-size: 14px;
 }
 
-
 /* ISLAND MAP PAGE */
 
 .island-screen {
-    min-height: 100vh;
+    min-height: 100dvh;
     background-color: #006D2C;
-    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
 }
-
-/* Map Container */
 
 .game-map {
     position: relative;
-    width: 100%;
-    max-width: 1400px;
+    width: min(100%, 1400px, calc((100dvh - 20px) * 1.7768));
     margin: 0 auto;
 }
 
@@ -272,7 +430,7 @@ body{
     border-radius: 15px;
 }
 
-/* Back Button and Coin Display */
+/* BACK BUTTON AND COIN DISPLAY */
 
 .map-ui {
     position: absolute;
@@ -298,10 +456,132 @@ body{
     right: 5%;
 }
 
+/* MAP LOCATION BUTTONS */
 
-/* =========================
-   HEADER RIGHT CONTROLS
-========================= */
+.map-location {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: #fff3c4;
+    color: #49351f;
+    border: 3px solid #8b6338;
+    border-radius: 15px;
+    padding: 10px 15px;
+    font-family: serif;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #a77b43;
+    transition: 0.2s;
+}
+
+.map-location:hover {
+    transform: translate(-50%, -60%);
+    background: #ffe09b;
+}
+
+/* LOCATION POSITIONS */
+
+.rolling-area {
+    left: 27%;
+    top: 45%;
+}
+
+.wordle-area {
+    left: 77%;
+    top: 45%;
+}
+
+.main-area {
+    left: 50.5%;
+    top: 56%;
+}
+
+.ice-cream-area {
+    left: 26%;
+    top: 82%;
+}
+
+.spelling-area {
+    left: 76%;
+    top: 82%;
+}
+
+/* MOBILE ISLAND MAP */
+
+@media (max-width: 600px) {
+    .island-screen {
+        padding: 5px;
+    }
+
+    .map-ui {
+        padding: 5px 8px;
+        font-size: 11px;
+        border-width: 2px;
+    }
+
+    .map-location {
+        padding: 5px 7px;
+        font-size: 9px;
+        border-width: 1px;
+        border-radius: 8px;
+    }
+}
+
+/* SHARED GAME HEADER */
+
+.main-island-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    gap: 15px;
+    flex-shrink: 0;
+    background-color: #fff3c4;
+    border: 3px solid #8b633b;
+    border-radius: 18px;
+}
+
+.main-island-header h1 {
+    flex: 1;
+    text-align: center;
+    color: #49351f;
+    font-size: 28px;
+    margin: 0;
+}
+
+.main-island-header button,
+.shop-button {
+    background-color: #ffe09b;
+    color: #49351f;
+    border: 3px solid #8b6338;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-family: serif;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.main-island-header button:hover,
+.shop-button:hover {
+    background-color: #ffcf70;
+    transform: translateY(-3px);
+}
+
+.coin-display {
+    background-color: #fff;
+    color: #49351f;
+    padding: 10px 15px;
+    border: 2px solid #d6a744;
+    border-radius: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* HEADER RIGHT CONTROLS */
 
 .header-right {
     display: flex;
@@ -309,8 +589,6 @@ body{
     justify-content: flex-end;
     gap: 10px;
 }
-
-/* LANGUAGE SWITCHER */
 
 .header-right .language-switch {
     display: flex;
@@ -333,10 +611,7 @@ body{
     background: #ffe4a6;
 }
 
-
-/* =========================
-   BACKPACK BUTTON
-========================= */
+/* BACKPACK BUTTON */
 
 .backpack-btn {
     background: #ffe4a6;
@@ -348,35 +623,63 @@ body{
     transition: 0.2s;
 }
 
+.main-island-header .backpack-btn {
+    padding: 6px 12px;
+    font-size: 22px;
+}
+
 .backpack-btn:hover {
     background: #ffd17c;
     transform: scale(1.05);
 }
 
+/* RESPONSIVE HEADER */
 
-/* =========================
-   BACKPACK POPUP
-========================= */
+@media (max-width: 700px) {
+    .main-island-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .main-island-header h1 {
+        font-size: 18px;
+    }
+
+    .header-right {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-island-header {
+        padding: 10px;
+    }
+
+    .main-island-header button,
+    .shop-button {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+}
+
+/* BACKPACK POPUP */
 
 .backpack-popup {
     position: fixed;
     inset: 0;
     margin: auto;
-
     width: 90%;
     max-width: 500px;
     max-height: 80vh;
-
-    box-sizing: border-box;
     padding: 24px;
-
+    box-sizing: border-box;
     background: #fff9e9;
     border: 3px solid #a77b45;
     border-radius: 20px;
-
     color: #50391f;
     overflow-y: auto;
-
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
 }
 
@@ -408,7 +711,6 @@ body{
 #closeBackpack:hover {
     background: #ffc978;
 }
-
 
 /* BACKPACK ITEMS */
 
@@ -448,22 +750,6 @@ body{
     font-size: 16px;
 }
 
-@media (max-width: 500px) {
-    .header-right {
-        gap: 5px;
-        flex-wrap: wrap;
-    }
-
-    .backpack-popup {
-        padding: 15px;
-    }
-
-    .backpack-item {
-        padding: 10px;
-    }
-}
-
-
 .use-item-btn {
     background-color: #4d9661;
     color: white;
@@ -479,209 +765,44 @@ body{
     background-color: #39784b;
 }
 
-
-/* Location Buttons */
-
-.map-location {
-    position: absolute;
-    transform: translate(-50%, -50%);
-
-    background: #fff3c4;
-    color: #49351f;
-    border: 3px solid #8b6338;
-    border-radius: 15px;
-
-    padding: 10px 15px;
-    font-family: serif;
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-    box-shadow: 0 5px 0 #a77b43;
-    transition: 0.2s;
-}
-
-.map-location:hover {
-    transform: translate(-50%, -60%);
-    background: #ffe09b;
-}
-
-/* Location Positions */
-
-.rolling-area {
-    left: 27%;
-    top: 45%;
-}
-
-.wordle-area {
-    left: 77%;
-    top: 45%;
-}
-
-.main-area {
-    left: 50.5%;
-    top: 56%;
-}
-
-.ice-cream-area {
-    left: 26%;
-    top: 82%;
-}
-
-.spelling-area {
-    left: 76%;
-    top: 82%;
-}
-
-/* Mobile Screen */
-
-@media (max-width: 600px) {
-
-    .island-screen {
-        padding: 5px;
+@media (max-width: 500px) {
+    .header-right {
+        gap: 5px;
+        flex-wrap: wrap;
     }
 
-    .map-ui {
-        padding: 5px 8px;
-        font-size: 11px;
-        border-width: 2px;
+    .backpack-popup {
+        padding: 15px;
     }
 
-    .map-location {
-        padding: 5px 7px;
-        font-size: 9px;
-        border-width: 1px;
-        border-radius: 8px;
+    .backpack-item {
+        padding: 10px;
     }
-
 }
 
-/*MAIN ISLAND PAGE*/
+/* MAIN ISLAND PAGE */
 
-.main-island-screen{
-    min-height:100vh;
-    background: linear-gradient(
-        to bottom, #87d8e8,#c7edb0 55%, #63b75b
-    );
-    padding:20px;
+.main-island-screen {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #87d8e8, #c7edb0 55%, #63b75b);
+    padding: 20px;
 }
 
-/*Header*/
-
-.main-island-header{
-    display: flex;
-    align-items:center;
-    justify-content:space-between;
-    max-width:1200px;
-    margin:0 auto;
-    padding: 15px 20px;
-    background-color:#fff3c4;
-    border:3px solid #8b633b;
-    border-radius:18px;
-}
-
-.main-island-header h1{
-    color:#49351f;
-    font-size: 28px;
-}
-
-.main-island-header button,.shop-button{
-    background-color:#ffe09b;
-    color: #49351f;
-    border: 3px solid #8b6338;
-    border-radius: 12px;
-    padding: 10px 20px;
-    font-family: serif;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-.coin-display {
-    background-color: #fff;
-    color: #49351f;
-    padding: 10px 15px;
-    border: 2px solid #d6a744;
-    border-radius: 12px;
-    font-weight: bold;
-}
-
-/* Island Area */
+/* ISLAND AREA */
 
 .main-island-area {
     position: relative;
     max-width: 1200px;
-    min-height: 550px;
+    min-height: 570px;
     margin: 25px auto;
-    background: linear-gradient(
-        to bottom,
-        #a9df83,
-        #63b75b
-    );
+    background: radial-gradient(ellipse at 50% 65%, #a8dc79 0%, #78c65d 65%, #5da74e 100%);
     border: 5px solid #477f35;
     border-radius: 30px;
     overflow: hidden;
-}
-
-/* Temporary Monkey Character */
-
-.monkey {
-    position: absolute;
-    top: 40%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 100px;
-}
-
-/* Shop Button */
-
-.shop-button {
-    position: absolute;
-    bottom: 25px;
-    right: 25px;
-}
-
-.shop-button:hover,
-.main-island-header button:hover {
-    background-color: #ffcf70;
-    transform: translateY(-3px);
-}
-
-/* Mobile Layout */
-
-@media (max-width: 600px) {
-
-    .main-island-header {
-        padding: 10px;
-    }
-
-    .main-island-header h1 {
-        font-size: 18px;
-    }
-
-    .main-island-header button,
-    .shop-button {
-        padding: 7px 10px;
-        font-size: 12px;
-    }
-
-    .main-island-area {
-        min-height: 450px;
-    }
-
-    .monkey {
-        font-size: 75px;
-    }
-}
-
-
-/* MAIN ISLAND - UPDATED DESIGN */
-
-.main-island-area {
-    background:
-        radial-gradient(ellipse at 50% 65%, #a8dc79 0%, #78c65d 65%, #5da74e 100%);
-    min-height: 570px;
     box-shadow: inset 0 8px 25px rgba(0, 0, 0, 0.08);
 }
+
+/* ISLAND DECORATIONS */
 
 .island-sun {
     position: absolute;
@@ -713,13 +834,23 @@ body{
     font-size: 35px;
 }
 
+/* TEMPORARY CHARACTER */
+
 .monkey {
+    position: absolute;
     top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     font-size: 110px;
     filter: drop-shadow(0 10px 5px rgba(0, 0, 0, 0.2));
 }
 
+/* SHOP BUTTON */
+
 .shop-button {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
     z-index: 3;
     background: #ffe09b;
     color: #49351f;
@@ -805,7 +936,13 @@ body{
     border-radius: 8px;
 }
 
+/* MOBILE MAIN ISLAND */
+
 @media (max-width: 600px) {
+    .main-island-area {
+        min-height: 570px;
+    }
+
     .island-tree {
         font-size: 65px;
     }
@@ -823,8 +960,9 @@ body{
     }
 }
 
-.instructions{
+/* GAME INSTRUCTIONS */
+
+.instructions {
     font: bold 18px serif;
     color: #181615;
 }
-

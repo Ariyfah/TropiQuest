@@ -18,9 +18,13 @@ const translations = {
         cannotUseItem: "You cannot use this item right now.",
 
         //index.html
-        playAsGuest:"Play as Guest",
-        logIn:"Log In",
-        SignUp:"Sign Up",
+        playNow: "Play now!!!",
+        readyToExplore: "Ready to explore?",
+        chooseHowToPlay: "Choose how to play!",
+        playAsGuest: "Play as Guest",
+        logIn: "Log In",
+        SignUp: "Sign Up",
+        guestNote: "Guest progress will not be saved.",
 
         //login.html
         tropiQuestLogin:"TropiQuest - Log In",
@@ -60,10 +64,14 @@ const translations = {
         playAgain: "Play Again",
 
         //wordle.html
-        wordleGame:"Wordle Game",
-        tropiQuestWordle:"TropiQuest - Wordle",
+        wordleGame: "Wordle Game",
+        tropiQuestWordle: "TropiQuest - Wordle",
         guess: "Guess",
         enterGuess: "Enter a five-letter word",
+        invalidLength: "Please enter a five-letter word!",
+        invalidWord: "Not a valid word!",
+        wordleWin: "Congratulations! You won {reward} coins!",
+        wordleLose: "Game Over! The word was {word}.",
 
         //spellingBee.html
         spellingBeeGame: "Spelling Bee Game",
@@ -110,7 +118,7 @@ const translations = {
         icecreamShop:"Ice Cream Shop",
         tropiQuestIcecream:"TropiQuest - Ice Cream Shop",
         welcomeIcecream:"Welcome to the Ice Cream Shop!",
-        instructionIcecream:"Buy ice cream to unlock speacial power-ups!",
+        instructionIcecream:"Buy ice cream to unlock special power-ups!",
         vanillaBuy: "Vanilla - 50 coins",
         vanillaEffect:"Extra life in River Escape.",
         chocoBuy:"Chocolate - 55 coins",
@@ -133,6 +141,34 @@ const translations = {
         strawberryName: "Strawberry",
         mintchocName: "Mint Chocolate",
 
+        // MAIN ISLAND
+        mainIsland:"Main Island",
+        tropiQuestMainIsland:"TropiQuest - Main Island",
+        myIsland: "My Tropical Island",
+        capybaraName: "Capybara",
+        oyenName: "Oyen",
+        decorationShop: "🛍️ Decoration Shop",
+        decorateIsland: "Decorate your island!",
+        moveDecoration: "✋ Move",
+        removeDecoration: "🗑️ Remove",
+        cancelEditing: "Cancel",
+        islandWelcome: "Welcome to your island!",
+        palmTree: "Palm Tree",
+        flowers: "Flowers",
+        bench: "Bench",
+        fountain: "Fountain",
+        hammock: "Hammock",
+        beachUmbrella: "Beach Umbrella",
+        beachHut: "Beach Hut",
+        placeDecorationInstruction: "Click on the island to place your decoration.",
+        chooseNewPosition: "Click on a new position.",
+        confirmRemoveDecoration: "Remove this decoration? Coins will not be refunded.",
+        decorationRemoved: "Decoration removed!",
+        decorationPlaced: "Decoration placed!",
+        decorationMoved: "Decoration moved!",
+        selectDecorationToMove: "Select a decoration to move.",
+        selectDecorationToRemove: "Select a decoration to remove.",
+
 
     },
    
@@ -152,11 +188,15 @@ const translations = {
         useItem: "사용하기",
         powerUpActivated: "아이템이 활성화되었습니다!",
         cannotUseItem: "지금은 이 아이템을 사용할 수 없습니다.",
-        
+  
         //index.html
+        playNow: "지금 플레이하세요!",
+        readyToExplore: "모험을 떠날 준비가 되셨나요?",
+        chooseHowToPlay: "플레이 방법을 선택하세요!",
         playAsGuest: "게스트로 플레이",
         logIn: "로그인",
         SignUp: "회원가입",
+        guestNote: "게스트의 게임 진행 상황은 저장되지 않습니다.",
 
         //login.html
         tropiQuestLogin: "TropiQuest - 로그인",
@@ -196,10 +236,14 @@ const translations = {
         playAgain: "다시 하기",
 
         //wordle
-        wordleGame:"단어 퍼즐 게임",
-        tropiQuestWordle:"TropiQuest - 단어 퍼즐",
+        wordleGame: "단어 퍼즐 게임",
+        tropiQuestWordle: "TropiQuest - 단어 퍼즐",
         guess: "입력하기",
         enterGuess: "영어 단어 5글자를 입력하세요",
+        invalidLength: "영어 단어 5글자를 입력하세요!",
+        invalidWord: "유효하지 않은 단어입니다!",
+        wordleWin: "축하합니다! {reward}코인을 획득했습니다!",
+        wordleLose: "게임 종료! 정답은 {word}입니다.",
 
         //spelling bee
         spellingBeeGame: "스펠링 비 게임",
@@ -268,6 +312,34 @@ const translations = {
         strawberryName: "딸기",
         mintchocName: "민트초코",
 
+        // MAIN ISLAND
+        mainIsland:"메인 아일랜드",
+        tropiQuestMainIsland:"TropiQuest - 메인 아일랜드",
+        myIsland: "나만의 열대 섬",
+        decorationShop: "🛍️ 꾸미기 상점",
+        decorateIsland: "나만의 섬을 꾸며보세요!",
+        capybaraName: "카피바라",
+        oyenName: "오옌",
+        moveDecoration: "✋ 이동",
+        removeDecoration: "🗑️ 제거",
+        cancelEditing: "취소",
+        islandWelcome: "나만의 섬에 오신 것을 환영합니다!",
+        palmTree: "야자수",
+        flowers: "꽃",
+        bench: "벤치",
+        fountain: "분수",
+        hammock: "해먹",
+        beachUmbrella: "파라솔",
+        beachHut: "해변 오두막",
+        placeDecorationInstruction: "섬을 클릭하여 장식품을 배치하세요.",
+        chooseNewPosition: "새로운 위치를 클릭하세요.",
+        confirmRemoveDecoration: "장식품을 제거하시겠습니까? 코인은 반환되지 않습니다.",
+        decorationRemoved: "장식품이 제거되었습니다!",
+        decorationPlaced: "장식품이 배치되었습니다!",
+        decorationMoved: "장식품이 이동되었습니다!",
+        selectDecorationToMove: "이동할 장식품을 선택하세요.",
+        selectDecorationToRemove: "제거할 장식품을 선택하세요.",
+
 
 
     }   
@@ -303,7 +375,9 @@ function changeLanguage(lang) {
 }
 
 function translate(key) {
-    return translations[currentLanguage][key] || key;
+    return translations[currentLanguage]?.[key]
+        ?? translations.en[key]
+        ?? key;
 }
 
 document.addEventListener("DOMContentLoaded", () => {

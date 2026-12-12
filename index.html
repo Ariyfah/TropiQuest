@@ -1,12 +1,12 @@
+
 <!DOCTYPE html>
-<html lang="eng">
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Tropi Quest</title>
-        <link rel="styleSheet" href="css/style.css">
+        <title>TropiQuest</title>
+        <link rel="stylesheet" href="css/style.css">
     </head>
-
     <body>
         <div class="language-switch corner-language">
             <button onclick="changeLanguage('en')">EN</button>
@@ -14,27 +14,51 @@
         </div>
 
         <main class="start-screen">
-            
+
+            <!-- TROPICAL DECORATIONS -->
+            <div class="start-decoration start-palm-left" aria-hidden="true">🌴</div>
+            <div class="start-decoration start-palm-right" aria-hidden="true">🌴</div>
+
+            <div class="start-decoration start-cloud cloud-one" aria-hidden="true">☁️</div>
+            <div class="start-decoration start-cloud cloud-two" aria-hidden="true">☁️</div>
+
+            <div class="start-decoration start-coin coin-one" aria-hidden="true">🪙</div>
+            <div class="start-decoration start-coin coin-two" aria-hidden="true">🪙</div>
+            <div class="start-decoration start-coin coin-three" aria-hidden="true">🪙</div>
+
+            <!-- GAME TITLE -->
             <div class="game-title">
                 <h1>TropiQuest</h1>
-                <p>Play now!!!</p>
+                <p data-i18n="playNow">Play now!!!</p>
             </div>
 
+            <!-- START MENU -->
             <div class="start-game">
-                <h2>Ready to explore?</h2>
-                <p>Choose how to play!</p>
+                <h2 data-i18n="readyToExplore">Ready to explore?</h2>
+                <p data-i18n="chooseHowToPlay">Choose how to play!</p>
 
                 <div class="start-buttons">
-                    <button onclick="playAsGuest()">Play as Guest</button>
-                    <button id="LogInbtn">Log In</button>
-                    <button id="SignUpbtn">Sign Up</button>
-                    <p class="guest-note">Guest progress will not be saved.</p>
-            </div>
+                    <button onclick="playAsGuest()" data-i18n="playAsGuest">
+                        Play as Guest
+                    </button>
+
+                    <button id="LogInbtn" data-i18n="logIn">
+                        Log In
+                    </button>
+
+                    <button id="SignUpbtn" data-i18n="SignUp">
+                        Sign Up
+                    </button>
+
+                    <p class="guest-note" data-i18n="guestNote">
+                        Guest progress will not be saved.
+                    </p>
+                </div>
             </div>
 
-        </main> 
+        </main>
+
         <script src="js/language.js"></script>
         <script src="js/main.js"></script>
-        
     </body>
 </html>
