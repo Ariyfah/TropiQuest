@@ -4,52 +4,61 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>TropiQuest - Sign Up</title>
+        <title data-i18n="tropiQuestSignup">TropiQuest - Sign Up</title>
 
         <link rel="stylesheet" href="css/style.css">
     </head>
 
     <body>
+        <div class="language-switch corner-language">
+            <button onclick="changeLanguage('en')">EN</button>
+            <button onclick="changeLanguage('ko')">한국어</button>
+        </div>
+
         <main class="account-screen">
             <section class="account-box">
                 <h1>TropiQuest</h1>
-                <h2>Create Your Account!</h2>
-                <p>Join the island adventure!</p>
+                <h2 data-i18n="createYourAcc">Create Your Account!</h2>
+                <p data-i18n="joinTheIsland">Join the island adventure!</p>
 
                 <form id="signupForm">
-                    <label for="signupUsername">Username</label>
+                    <label for="signupUsername" data-i18n="username">Username</label>
                     <input
                         type="text"
                         id="signupUsername"
                         placeholder="Choose a username"
+                        data-i18n-placeholder="chooseUsername"
                         required
                     >
 
-                    <label for="signupPassword">Password</label>
+                    <label for="signupPassword" data-i18n="password">Password</label>
                     <input
                         type="password"
                         id="signupPassword"
                         placeholder="Create a password"
+                        data-i18n-placeholder="createPassword"
                         required
                     >
 
-                    <label for="confirmPassword">Confirm Password</label>
+                    <label for="confirmPassword" data-i18n="confirmPassword">Confirm Password</label>
                     <input
                         type="password"
                         id="confirmPassword"
                         placeholder="Enter your password again"
+                        data-i18n-placeholder="enterPasswordAgain"
                         required
                     >
 
                     <p id="signupMessage"></p>
 
-                    <button type="submit">Create Account</button>
+                    <button type="submit" data-i18n="createAccount">Create Account</button>
                 </form>
-                <p>Already have an account?
-                    <a href="login.html">Log In</a>
+                <p>
+                <span data-i18n="alreadyHaveAccount">Already have an account?</span>
+                    <a href="login.html" data-i18n="logIn">Log In</a>
                 </p>
 
-                <a href="index.html">Back to Start</a>
+                <a href="index.html" data-i18n="backToStart">Back to Start</a>
 
             </section>
             
@@ -57,6 +66,8 @@
     
             
         </main>
+        <script src="js/language.js"></script>
         <script src="js/main.js"></script>
+        
     </body>
 </html>

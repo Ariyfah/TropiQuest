@@ -75,6 +75,86 @@ body{
     margin-top: 20px;
 }
 
+/* CHANGE LANGUANGE BUTTON */
+.corner-language {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    display: flex;
+    gap: 5px;
+    padding: 5px;
+    background: #fff1c7;
+    border: 2px solid #967446;
+    border-radius: 20px;
+    z-index: 100;
+}
+
+.corner-language button {
+    width: auto;
+    background: transparent;
+    color: #00682c;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.corner-language button:hover {
+    background: #00682c;
+    color: white;
+}
+
+/* RESPONSIVE HEADER */
+
+.main-island-header {
+    width: 95%;
+    max-width: 1400px;
+    padding: 10px 15px;
+    gap: 15px;
+    flex-shrink: 0;
+    margin: 10px auto;
+}
+
+.main-island-header h1 {
+    flex: 1;
+    text-align: center;
+    font-size: clamp(18px, 2vw, 26px);
+    margin: 0;
+}
+
+.main-island-header .backpack-btn {
+    padding: 6px 12px;
+    font-size: 22px;
+}
+
+.coin-display {
+    white-space: nowrap;
+    padding: 8px 12px;
+}
+
+.header-right {
+    gap: 8px;
+}
+
+@media (max-width: 700px) {
+    .main-island-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .main-island-header h1 {
+        font-size: 18px;
+    }
+
+    .header-right {
+        justify-content: center;
+    }
+}
+
 
 /* ACCOUNT PAGES - LOGIN AND SIGNUP */
 
@@ -218,6 +298,188 @@ body{
     right: 5%;
 }
 
+
+/* =========================
+   HEADER RIGHT CONTROLS
+========================= */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* LANGUAGE SWITCHER */
+
+.header-right .language-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    position: static;
+}
+
+.header-right .language-switch button {
+    padding: 6px 8px;
+    font-size: 12px;
+    border: 1px solid #a77b45;
+    border-radius: 6px;
+    background: #fff9e9;
+    color: #50391f;
+    cursor: pointer;
+}
+
+.header-right .language-switch button:hover {
+    background: #ffe4a6;
+}
+
+
+/* =========================
+   BACKPACK BUTTON
+========================= */
+
+.backpack-btn {
+    background: #ffe4a6;
+    border: 2px solid #a77b45;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.backpack-btn:hover {
+    background: #ffd17c;
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   BACKPACK POPUP
+========================= */
+
+.backpack-popup {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+
+    box-sizing: border-box;
+    padding: 24px;
+
+    background: #fff9e9;
+    border: 3px solid #a77b45;
+    border-radius: 20px;
+
+    color: #50391f;
+    overflow-y: auto;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.backpack-popup::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.backpack-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.backpack-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+#closeBackpack {
+    background: #ffe0b2;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#closeBackpack:hover {
+    background: #ffc978;
+}
+
+
+/* BACKPACK ITEMS */
+
+.backpack-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.backpack-item {
+    background: #f5e6c8;
+    border: 2px solid #dcc29a;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+}
+
+.item-icon {
+    font-size: 40px;
+}
+
+.backpack-item h3 {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.backpack-item p {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.item-quantity {
+    display: inline-block;
+    background: #fff9e9;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+@media (max-width: 500px) {
+    .header-right {
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .backpack-popup {
+        padding: 15px;
+    }
+
+    .backpack-item {
+        padding: 10px;
+    }
+}
+
+
+.use-item-btn {
+    background-color: #4d9661;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 20px;
+    margin-top: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.use-item-btn:hover {
+    background-color: #39784b;
+}
+
+
 /* Location Buttons */
 
 .map-location {
@@ -251,7 +513,7 @@ body{
     top: 45%;
 }
 
-.turtle-area {
+.wordle-area {
     left: 77%;
     top: 45%;
 }
@@ -266,7 +528,7 @@ body{
     top: 82%;
 }
 
-.decoration-area {
+.spelling-area {
     left: 76%;
     top: 82%;
 }

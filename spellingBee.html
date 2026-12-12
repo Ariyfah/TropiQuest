@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title data-i18n="spellingBeeGame">Spelling Bee Game</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/spellingBee.css">
+    </head>
+
+    <body>
+        <main class="spelling-bee-screen">
+
+            <!-- Header -->
+            <header class="main-island-header">
+
+                <button onclick="window.location.href='island.html'"
+                    data-i18n="back">
+                    ← Back
+                </button>
+
+                <h1 data-i18n="tropiQuestSpellingBee">
+                    TropiQuest - Spelling Bee
+                </h1>
+
+                <div class="header-right">
+
+                    <div class="coin-display">
+                        🪙 <span id="coinCount" class="coin-amount">500</span>
+                    </div>
+
+                    <button id="openBackpack" class="backpack-btn"
+                        aria-label="Backpack">
+                        🎒
+                    </button>
+
+                    <div class="language-switch">
+                        <button onclick="changeLanguage('en')">EN</button>
+                        <button onclick="changeLanguage('ko')">한국어</button>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Game HUD -->
+            <div class="spelling-game-hud">
+
+                <div>
+                    <span data-i18n="score">Score:</span>
+                    <span id="score">0</span>
+                </div>
+
+                <div>
+                    <span data-i18n="highscore">High Score:</span>
+                    <span id="highScore">0</span>
+                </div>
+
+                <div>
+                    <span data-i18n="round">Round:</span>
+                    <span id="roundNumber">0</span>
+                </div>
+
+                <div id="frozenStatus" hidden>
+                    ❄️ <span data-i18n="waterFrozen">Water Frozen:</span>
+                    <span id="frozenRounds">3</span>
+                </div>
+
+                <div id="gameControls" hidden>
+                    <button id="pauseBtn" aria-label="Pause">⏸</button>
+                    <button id="restartBtn" aria-label="Restart">↻</button>
+                </div>
+
+            </div>
+
+            <!-- Game Container -->
+            <div class="spelling-bee-container">
+
+                <canvas id="spellingCanvas" width="1000" height="550"></canvas>
+
+                <!-- Start, Pause and Game Over Overlay -->
+                <div id="gameOverlay">
+
+                    <h2 id="overlayTitle" data-i18n="spellingBeeGame">
+                        Spelling Bee Game
+                    </h2>
+
+                    <p id="overlayMessage" data-i18n="spellingInstruction">
+                        Spell quickly, build your tower and stay above the water!
+                    </p>
+
+                    <p id="finalScore" hidden></p>
+                    <p id="coinsEarned" hidden></p>
+
+                    <button id="resumeBtn" data-i18n="resume" hidden>
+                        Resume Game
+                    </button>
+
+                    <h3 data-i18n="selectDifficulty">
+                        Select Difficulty
+                    </h3>
+
+                    <div class="difficulty-options">
+
+                        <button onclick="startGame('easy')"
+                            class="difficulty-btn easy"
+                            data-i18n="easy">
+                            Easy
+                        </button>
+
+                        <button onclick="startGame('medium')"
+                            class="difficulty-btn medium"
+                            data-i18n="medium">
+                            Medium
+                        </button>
+
+                        <button onclick="startGame('hard')"
+                            class="difficulty-btn hard"
+                            data-i18n="hard">
+                            Hard
+                        </button>
+
+                        <button onclick="startGame('random')"
+                            class="difficulty-btn random"
+                            data-i18n="random">
+                            Random
+                        </button>
+
+                    </div>
+
+                    <label class="distraction-option">
+                        <input type="checkbox" id="enableDistractions">
+
+                        <span data-i18n="enableDistractions">
+                            Enable Distractions
+                        </span>
+                    </label>
+
+                </div>
+
+                <!-- Question Popup -->
+                <div id="questionPopup" hidden>
+
+                    <div class="question-header">
+                        <span id="wordCategory"></span>
+                        <span id="wordDifficulty"></span>
+                    </div>
+
+                    <div class="question-timer">
+                        ⏱️ <span id="timeLeft">15</span>s
+                    </div>
+
+                    <div class="timer-bar">
+                        <div id="timerProgress"></div>
+                    </div>
+
+                    <div id="distractionMessage" hidden></div>
+
+                    <h2 id="currentWord"></h2>
+
+                    <form id="answerForm">
+
+                        <div class="answer-container">
+
+                            <input type="text"
+                                id="answerInput"
+                                autocomplete="off"
+                                spellcheck="false"
+                                autocapitalize="off"
+                                placeholder="Type your answer..."
+                                data-i18n-placeholder="typeAnswer">
+
+                            <div id="distortedAnswer"
+                                aria-hidden="true" hidden></div>
+
+                        </div>
+
+                        <button type="submit"
+                            id="submitBtn"
+                            data-i18n="submit">
+                            Submit
+                        </button>
+
+                    </form>
+
+                    <p id="answerFeedback"></p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <script src="js/language.js"></script>
+        <script src="js/main.js"></script>
+        <script src="js/backpack.js"></script>
+        <script src="js/highScore.js"></script>
+        <script src="js/spellingBee.js"></script>
+
+    </body>
+</html>

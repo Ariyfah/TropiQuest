@@ -1,0 +1,550 @@
+/* ==============================
+   MAIN SCREEN
+============================== */
+
+.spelling-bee-screen {
+    min-height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        #c6e9f5,
+        #e9f3cf
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.spelling-bee-screen .main-island-header {
+    width: 95%;
+    box-sizing: border-box;
+}
+
+.spelling-bee-screen [hidden] {
+    display: none !important;
+}
+
+
+/* ==============================
+   GAME HUD
+============================== */
+
+.spelling-game-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 95%;
+    max-width: 1000px;
+    margin: 15px auto 10px;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    background: #fffdf0;
+    border: 2px solid #c6d5a7;
+    border-radius: 12px;
+    color: #405b35;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.spelling-bee-screen #gameControls {
+    display: flex;
+    gap: 8px;
+}
+
+.spelling-bee-screen #gameControls button {
+    background: #527c48;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    width: 38px;
+    height: 35px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.spelling-bee-screen #gameControls button:hover {
+    background: #365e30;
+}
+
+
+/* ==============================
+   GAME CONTAINER AND CANVAS
+============================== */
+
+.spelling-bee-container {
+    position: relative;
+    width: 95%;
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 3px solid #91b98b;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+#spellingCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #bce5f5;
+}
+
+
+/* ==============================
+   GAME OVERLAY AND QUESTION POPUP
+============================== */
+
+.spelling-bee-container #gameOverlay,
+.spelling-bee-container #questionPopup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 420px;
+    max-height: 95%;
+    overflow-y: auto;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(255, 253, 239, 0.97);
+    border: 3px solid #d5b96c;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    text-align: center;
+    color: #405b35;
+}
+
+.spelling-bee-container #gameOverlay {
+    z-index: 20;
+}
+
+.spelling-bee-container #questionPopup {
+    z-index: 10;
+}
+
+#overlayTitle {
+    font-size: 28px;
+    margin: 0 0 12px;
+}
+
+#overlayMessage {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.spelling-bee-container #gameOverlay h3 {
+    margin: 15px 0;
+}
+
+
+/* ==============================
+   DIFFICULTY BUTTONS
+============================== */
+
+.difficulty-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.difficulty-btn {
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.difficulty-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.difficulty-btn.easy {
+    background: #59a96a;
+}
+
+.difficulty-btn.medium {
+    background: #e69b40;
+}
+
+.difficulty-btn.hard {
+    background: #d65c5c;
+}
+
+.difficulty-btn.random {
+    background: #8d79bf;
+}
+
+.distraction-option {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.distraction-option input {
+    accent-color: #59a96a;
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ==============================
+   QUESTION HEADER
+============================== */
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#wordCategory {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#wordDifficulty {
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#wordDifficulty.easy {
+    background: #59a96a;
+}
+
+#wordDifficulty.medium {
+    background: #e69b40;
+}
+
+#wordDifficulty.hard {
+    background: #d65c5c;
+}
+
+
+/* ==============================
+   TIMER
+============================== */
+
+.question-timer {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.timer-bar {
+    width: 100%;
+    height: 10px;
+    background: #e3e3d8;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+#timerProgress {
+    width: 100%;
+    height: 100%;
+    background: #65b575;
+    border-radius: 10px;
+    transition: width 0.2s linear;
+}
+
+
+/* ==============================
+   WORD AND ANSWER INPUT
+============================== */
+
+#currentWord {
+    font-size: clamp(20px, 3vw, 30px);
+    letter-spacing: 2px;
+    color: #405b35;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+#answerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer-container {
+    position: relative;
+    width: 100%;
+}
+
+#answerInput {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 2px solid #b9cda6;
+    border-radius: 10px;
+    background: white;
+    color: #333;
+    font-size: 20px;
+    text-align: center;
+    outline: none;
+}
+
+#answerInput:focus {
+    border-color: #65a96b;
+    box-shadow: 0 0 5px #b3d8ad;
+}
+
+#submitBtn,
+#resumeBtn {
+    padding: 12px 20px;
+    background: #598f50;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#submitBtn:hover,
+#resumeBtn:hover {
+    background: #40743a;
+}
+
+#submitBtn:disabled {
+    background: #a9b5a5;
+    cursor: not-allowed;
+}
+
+#resumeBtn {
+    width: 100%;
+    margin: 10px 0;
+}
+
+#answerFeedback {
+    min-height: 20px;
+    margin: 12px 0 0;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#answerFeedback.correct {
+    color: #368b48;
+}
+
+#answerFeedback.wrong {
+    color: #c74b4b;
+}
+
+
+/* ==============================
+   DISTRACTION EFFECTS
+============================== */
+
+#distractionMessage {
+    background: #fff0c9;
+    border: 1px solid #e1b96a;
+    color: #93631f;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+#distortedAnswer {
+    position: absolute;
+    inset: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    border-radius: 8px;
+    padding: 0 10px;
+    color: #333;
+    font-size: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#answerInput.distorted-input {
+    color: transparent;
+    caret-color: #333;
+}
+
+#distortedAnswer.mirror {
+    transform: scaleX(-1);
+}
+
+
+/* ==============================
+   FROZEN WATER POWER-UP
+============================== */
+
+#frozenStatus {
+    background: #d8f3ff;
+    color: #267ca5;
+    border: 1px solid #8ed0ef;
+    border-radius: 8px;
+    padding: 7px 12px;
+}
+
+
+/* ==============================
+   GAME OVER RESULTS
+============================== */
+
+.spelling-bee-container #finalScore {
+    font-size: 22px;
+    font-weight: bold;
+    color: #405b35;
+}
+
+#coinsEarned {
+    font-size: 18px;
+    font-weight: bold;
+    color: #b68b20;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 600px) {
+
+    .spelling-game-hud {
+        padding: 10px;
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    #spellingCanvas {
+        min-height: 420px;
+        object-fit: contain;
+    }
+
+    .spelling-bee-container #gameOverlay,
+    .spelling-bee-container #questionPopup {
+        width: 90%;
+        padding: 16px;
+    }
+
+    #overlayTitle {
+        font-size: 23px;
+    }
+
+    #overlayMessage {
+        font-size: 13px;
+    }
+
+    .difficulty-btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    #answerInput {
+        font-size: 16px;
+    }
+
+    #distortedAnswer {
+        font-size: 16px;
+    }
+}
+
+/* FIT SPELLING BEE TO SCREEN */
+
+.spelling-bee-screen {
+    min-height: 100dvh;
+    padding-bottom: 10px;
+}
+
+.spelling-game-hud {
+    margin: 5px auto 8px;
+    padding: 8px 15px;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.spelling-bee-container {
+    width: min(95%, 1000px, calc((100dvh - 170px) * 1000 / 550));
+    min-width: min(95%, 320px);
+}
+
+#spellingCanvas {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+}
+
+.spelling-bee-container #gameOverlay,
+.spelling-bee-container #questionPopup {
+    padding: 15px 20px;
+}
+
+#overlayTitle {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+#overlayMessage {
+    margin-bottom: 10px;
+}
+
+.spelling-bee-container #gameOverlay h3 {
+    margin: 10px 0;
+}
+
+.difficulty-options {
+    gap: 8px;
+}
+
+.difficulty-btn {
+    padding: 9px;
+    font-size: 15px;
+}
+
+.distraction-option {
+    margin-top: 12px;
+}
+
+#currentWord {
+    margin: 12px 0;
+}
+
+#answerForm {
+    gap: 8px;
+}
+
+#answerInput, #submitBtn, #resumeBtn {
+    padding: 9px;
+}
+
+.question-header {
+    margin-bottom: 8px;
+}
+
+.timer-bar {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+    #spellingCanvas {
+        min-height: 420px;
+        object-fit: contain;
+    }
+}

@@ -94,3 +94,110 @@
 .river-escape-screen [hidden] {
     display: none !important;
 }
+
+/* RIVER ESCAPE GAME HUD */
+
+.river-game-hud {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 95%;
+    max-width: 800px;
+    margin: 10px auto;
+}
+
+.river-game-hud #gameControls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.river-game-hud button {
+    background-color: #fff4d6;
+    color: #493b29;
+    border: 2px solid #b99b69;
+    border-radius: 8px;
+    padding: 8px 15px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.river-game-hud button:hover {
+    background-color: #f0dcae;
+}
+
+.river-escape-screen [hidden] {
+    display: none !important;
+}
+
+/* FIT RIVER ESCAPE TO SCREEN */
+
+.river-escape-screen {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 10px 10px;
+    box-sizing: border-box;
+}
+
+.river-game-hud {
+    width: 95%;
+    max-width: 800px;
+    margin: 4px auto;
+}
+
+#game-container {
+    width: min(95%, 800px, calc((100dvh - 250px) * 800 / 450));
+    min-width: min(95%, 320px);
+    margin: 5px auto;
+}
+
+.river-escape-screen canvas {
+    width: 100%;
+    height: auto;
+}
+
+.movementControlBtn {
+    grid-template-columns: repeat(3, 42px);
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.movementControlBtn button {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+}
+
+.river-game-hud button {
+    padding: 5px 12px;
+    font-size: 18px;
+}
+
+#gameOverlay {
+    background-color: rgba(255, 255, 255, 0.85);
+    gap: 8px;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+#overlayTitle {
+    font-size: clamp(20px, 4vh, 30px);
+}
+
+#overlayMessage {
+    max-width: 85%;
+    font-size: 15px;
+}
+
+#finalScore, #highScore {
+    line-height: 1.5;
+    font-size: 16px;
+}
+
+#startPauseBtn {
+    padding: 10px 25px;
+    font-size: 18px;
+}

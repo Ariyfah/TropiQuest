@@ -4,36 +4,45 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>TropiQuest - Login</title>
+        <title data-i18n="tropiQuestLogin">TropiQuest - Login</title>
 
         <link rel="stylesheet" href="css/style.css">
     </head>
 
     <body>
+
+        <div class="language-switch corner-language">
+            <button onclick="changeLanguage('en')">EN</button>
+            <button onclick="changeLanguage('ko')">한국어</button>
+        </div>
+
         <main class="account-screen">
             <section class="account-box">
                 <h1>TropiQuest</h1>
-                <h2>WelcomeBack!</h2>
-                <p>Log in to continue your adventure.</p>
+                <h2 data-i18n="welcomeBack">WelcomeBack!</h2>
+                <p data-i18n="logInToContinue">Log in to continue your adventure.</p>
 
                 <form id="loginForm">
-                    <label for="loginUsername">Username</label>
-                    <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                    <label for="loginUsername" data-i18n="username">Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username" data-i18n-placeholder="enterUsername" required>
 
-                    <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    <label for="loginPassword" data-i18n="password">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" data-i18n-placeholder="enterPassword" required>
 
                     <p id="loginMessage"></p>
 
-                    <button type="submit">Log In</button>
+                    <button type="submit" data-i18n="logIn">Log In</button>
                 </form>
 
-                <p>Dont have an account?
-                    <a href="signup.html">Sign Up</a>
+                <p>
+                    <span data-i18n="dontHaveAccount">Dont have an account?</span>
+                    <a href="signup.html" data-i18n="SignUp">Sign Up</a>
                 </p>
-                <a href="index.html">Back to Start</a>  
+                <a href="index.html" data-i18n="backToStart">Back to Start</a>  
             </section> 
         </main>
+        <script src="js/language.js"></script>
         <script src="js/main.js"></script>
+        
     </body>
 </html>

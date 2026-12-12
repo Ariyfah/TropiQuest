@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title data-i18n="icecreamShop">Ice Cream Shop</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/icecreamShop.css">
+    </head>
+    <body>
+        <main class="icecream-screen">
+            <header class="main-island-header">
+                <button onclick="window.location.href='island.html'"
+                    data-i18n="back">
+                    ← Back
+                </button>
+                <h1 data-i18n="tropiQuestIcecream">TropiQuest - Ice Cream Shop</h1>
+                <div class="header-right">
+                    <div class="coin-display">
+                        🪙 <span id="coinCount" class="coin-amount">500</span>
+                    </div>
+
+                    <button id="openBackpack" class="backpack-btn"
+                        aria-label="Backpack">
+                        🎒
+                    </button>
+
+                    <div class="language-switch">
+                        <button onclick="changeLanguage('en')">EN</button>
+                        <button onclick="changeLanguage('ko')">한국어</button>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="icecream-box">
+                <div class="shop-awning"></div>
+
+                <h2 data-i18n="welcomeIcecream">
+                    Welcome to the Ice Cream Shop!
+                </h2>
+
+                <p class="shop-instruction" data-i18n="instructionIcecream">
+                    Buy ice cream to unlock power-ups!
+                </p>
+
+                <div class="icecream-options">
+
+                    <!-- Vanilla -->
+                    <div class="icecream-card vanilla-card">
+                        <div class="icecream-icon">🍦</div>
+
+                        <h3 data-i18n="vanillaName">Vanilla</h3>
+
+                        <p data-i18n="vanillaEffect">
+                            Extra life in River Escape.
+                        </p>
+
+                        <button onclick="buyIceCream('Vanilla')"
+                            data-i18n="vanillaBuy">
+                            🍦 Vanilla - 50 Coins
+                        </button>
+                    </div>
+
+                    <!-- Chocolate -->
+                    <div class="icecream-card chocolate-card">
+                        <div class="icecream-icon">🍫</div>
+
+                        <h3 data-i18n="chocoName">Chocolate</h3>
+
+                        <p data-i18n="chocoEffect">
+                            Extra attempt in Wordle.
+                        </p>
+
+                        <button onclick="buyIceCream('Chocolate')"
+                            data-i18n="chocoBuy">
+                            🍫 Chocolate - 55 Coins
+                        </button>
+                    </div>
+
+                    <!-- Strawberry -->
+                    <div class="icecream-card strawberry-card">
+                        <div class="icecream-icon">🍓</div>
+
+                        <h3 data-i18n="strawberryName">Strawberry</h3>
+
+                        <p data-i18n="strawberryEffect">
+                            Double coin rewards for one game.
+                        </p>
+
+                        <button onclick="buyIceCream('Strawberry')"
+                            data-i18n="strawberryBuy">
+                            🍓 Strawberry - 100 Coins
+                        </button>
+                    </div>
+
+                    <!-- Mint Chocolate -->
+                    <div class="icecream-card mint-card">
+                        <div class="icecream-icon">🌿🍫</div>
+
+                        <h3 data-i18n="mintchocName">Mint Chocolate</h3>
+
+                        <p data-i18n="mintchocEffect">
+                            Freeze raising water for 3 rounds in Spelling Bee.
+                        </p>
+
+                        <button onclick="buyIceCream('MintChoc')"
+                            data-i18n="mintchocBuy">
+                            🌿🍫 Mint Chocolate - 150 Coins
+                        </button>
+                    </div>
+
+                </div>
+
+                <p id="purchaseMessage" aria-live="polite"></p>
+
+                <p class="shop-note" data-i18n="icecreamShopNote">
+                    Purchased ice creams are stored in your backpack.
+                </p>
+
+            </section>
+        </main>
+        <script src="js/language.js"></script>
+        <script src="js/main.js"></script>
+        <script src="js/icecreamShop.js"></script>
+        <script src="js/backpack.js"></script>
+    </body>
+</html>

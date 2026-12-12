@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TropiQuest - Map</title>
+    <title data-i18n="tropiQuestMap">TropiQuest - Map</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -23,7 +23,8 @@
 
             <!-- Back Button -->
             <button id="backbtn" class="map-ui back-area"
-                onclick="window.location.href='index.html'">
+                onclick="window.location.href='index.html'"
+                data-i18n="back">
                 ← Back
             </button>
 
@@ -35,42 +36,47 @@
             <!-- Rolling Logs -->
             <button id="rolling-logsbtn"
                 class="map-location rolling-area"
-                onclick="window.location.href='riverEscape.html'">
+                onclick="window.location.href='riverEscape.html'"
+                data-i18n="riverEscape">
                 🦭 RiverEscape
             </button>
 
-            <!-- Turtle Wordle -->
-            <button id="turtle-wordlebtn"
-                class="map-location turtle-area"
-                onclick="window.location.href='wordle.html'">
-                🐢 Turtle Wordle
+            <!-- Tropi Wordle -->
+            <button id="wordlebtn"
+                class="map-location wordle-area"
+                onclick="window.location.href='wordle.html'"
+                data-i18n="wordle">
+                🐢 Tropi Wordle
             </button>
 
             <!-- Main Island -->
             <button id="main-islandbtn"
                 class="map-location main-area"
-                onclick="alert('Main Island - Coming Soon!')">
+                onclick="location.href='mainIsland.html'"
+                data-i18n="MainIsland">
                 🏝️ Main Island
             </button>
 
             <!-- Ice Cream Shop -->
             <button id="icecream-shopbtn"
                 class="map-location ice-cream-area"
-                onclick="alert('Ice Cream Shop - Coming Soon!')">
+                onclick="location.href='icecreamShop.html'"
+                data-i18n="iceCreamShop">
                 🍦 Ice Cream Shop
             </button>
 
-            <!-- Decoration Shop -->
-            <button id="decoration-shopbtn"
-                class="map-location decoration-area"
-                onclick="alert('Decoration Shop - Coming Soon!')">
-                🌺 Decoration Shop
+            <!-- Spelling Bee -->
+            <button id="spellingBeebtn"
+                class="map-location spelling-area"
+                onclick="location.href='spellingBee.html'"
+                data-i18n="spellingBee">
+                🐝 Spelling Bee
             </button>
 
         </section>
 
     </main>
-
+    <script src="js/language.js"></script>
     <script src="js/main.js"></script>
 
 </body>

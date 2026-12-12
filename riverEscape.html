@@ -4,33 +4,69 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>River Escape Game</title>
+
+        <title data-i18n="riverescapeGame">River Escape Game</title>
+
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/riverEscape.css">
-
     </head>
+
     <body>
         <main class="river-escape-screen">
+
+            <!-- Header -->
             <header class="main-island-header">
-                <button onclick="window.location.href='island.html'">
-                    Back
+
+                <button onclick="window.location.href='island.html'"
+                    data-i18n="back">
+                    ← Back
                 </button>
 
-                <h1>TropiQuest - River Escape</h1>
-                <div id="gameControls" hidden>
-                    <button id="pauseBtn">⏸</button>
-                    <button id="restartBtn">↻</button>
+                <h1 data-i18n="tropiQuestRiver">
+                    TropiQuest - River Escape
+                </h1>
+
+                <div class="header-right">
+
+                    <div class="coin-display">
+                        🪙 <span id="coinCount" class="coin-amount">500</span>
+                    </div>
+
+                    <button id="openBackpack" class="backpack-btn"
+                        aria-label="Backpack">
+                        🎒
+                    </button>
+
+                    <div class="language-switch">
+                        <button onclick="changeLanguage('en')">EN</button>
+                        <button onclick="changeLanguage('ko')">한국어</button>
+                    </div>
+
                 </div>
 
-                <div class="coin-display">
-                    🪙 <span id="coinCount" class="coin-amount">500</span>
-                </div>
             </header>
-            <div id="game-container">
-                <div id="gameOverlay">
-                    <h2 id="overlayTitle">River Escape</h2>
 
-                    <p id="overlayMessage">
+            <!-- Game HUD -->
+            <div class="river-game-hud">
+
+                <div id="gameControls" hidden>
+                    <button id="pauseBtn" aria-label="Pause">⏸</button>
+                    <button id="restartBtn" aria-label="Restart">↻</button>
+                </div>
+
+            </div>
+
+            <!-- Game Container -->
+            <div id="game-container">
+
+                <!-- Start, Pause and Game Over Overlay -->
+                <div id="gameOverlay">
+
+                    <h2 id="overlayTitle" data-i18n="riverEscape">
+                        River Escape
+                    </h2>
+
+                    <p id="overlayMessage" data-i18n="instructionRiverEscape">
                         Use the arrow keys or on-screen buttons to move.
                         Avoid the logs and survive as long as possible!
                     </p>
@@ -38,22 +74,51 @@
                     <p id="finalScore" hidden></p>
                     <p id="highScore"></p>
 
-                    <button id="startPauseBtn">Start Game</button>
+                    <button id="startPauseBtn" data-i18n="start">
+                        Start Game
+                    </button>
+
                 </div>
-            </div>
-            <div class="movementControlBtn" id="movementControls" hidden>
-                <button onpointerdown="moveup()" onpointerup="stopMove()">↑</button>
-                <button onpointerdown="movedown()" onpointerup="stopMove()">↓</button>
-                <button onpointerdown="moveright()" onpointerup="stopMove()">→</button>
-                <button onpointerdown="moveleft()" onpointerup="stopMove()">←</button>
+
             </div>
 
-            
+            <!-- Movement Controls -->
+            <div class="movementControlBtn" id="movementControls" hidden>
+
+                <button onpointerdown="moveup()"
+                    onpointerup="stopMove()"
+                    onpointercancel="stopMove()">
+                    ↑
+                </button>
+
+                <button onpointerdown="movedown()"
+                    onpointerup="stopMove()"
+                    onpointercancel="stopMove()">
+                    ↓
+                </button>
+
+                <button onpointerdown="moveright()"
+                    onpointerup="stopMove()"
+                    onpointercancel="stopMove()">
+                    →
+                </button>
+
+                <button onpointerdown="moveleft()"
+                    onpointerup="stopMove()"
+                    onpointercancel="stopMove()">
+                    ←
+                </button>
+
+            </div>
+
         </main>
+
+        <script src="js/language.js"></script>
         <script src="js/main.js"></script>
-        <Script src="js/seal.js"></Script>
+        <script src="js/backpack.js"></script>
+        <script src="js/seal.js"></script>
         <script src="js/highScore.js"></script>
-        <Script src="js/riverEscape.js"></Script>
-        
+        <script src="js/riverEscape.js"></script>
+
     </body>
 </html>

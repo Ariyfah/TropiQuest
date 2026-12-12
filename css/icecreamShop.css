@@ -1,0 +1,377 @@
+/* =========================
+   ICE CREAM SHOP BACKGROUND
+========================= */
+
+.icecream-screen {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    background: linear-gradient(
+        180deg,
+        #a9e1eb 0%,
+        #e0f3df 45%,
+        #f8e5bf 100%
+    );
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   SHOP CONTAINER
+========================= */
+
+.icecream-box {
+    position: relative;
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto 0;
+    padding: 85px 30px 25px;
+    box-sizing: border-box;
+
+    background: #fff9ef;
+    border: 4px solid #d5ad85;
+    border-radius: 25px;
+
+    text-align: center;
+    color: #654536;
+
+    box-shadow: 0 10px 25px rgba(90, 65, 40, 0.15);
+}
+
+
+/* =========================
+   SHOP AWNING
+========================= */
+
+.shop-awning {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    height: 55px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #ef9da9 0px,
+        #ef9da9 50px,
+        #fff5e7 50px,
+        #fff5e7 100px
+    );
+
+    border: 4px solid #d5ad85;
+    border-radius: 25px 25px 12px 12px;
+
+    box-shadow: 0 5px 0 rgba(90, 65, 40, 0.1);
+}
+
+
+/* =========================
+   SHOP TITLE
+========================= */
+
+.icecream-box h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    color: #805447;
+    margin: 0 0 12px;
+}
+
+.shop-instruction {
+    font-size: 16px;
+    color: #94705b;
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   ICE CREAM GRID
+========================= */
+
+.icecream-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* =========================
+   ICE CREAM CARDS
+========================= */
+
+.icecream-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 25px 15px 18px;
+    border: 2px solid #d9bea6;
+    border-radius: 20px;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.icecream-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(90, 65, 40, 0.12);
+}
+
+
+/* Flavour colours */
+
+.vanilla-card {
+    background: #fff3cf;
+}
+
+.chocolate-card {
+    background: #e8cdb7;
+}
+
+.strawberry-card {
+    background: #ffdae4;
+}
+
+.mint-card {
+    background: #d5efdc;
+}
+
+
+/* =========================
+   ICE CREAM CONTENT
+========================= */
+
+.icecream-icon {
+    font-size: 65px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.icecream-card h3 {
+    font-size: 20px;
+    color: #654536;
+    margin: 5px 0 10px;
+}
+
+.icecream-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #795d4d;
+    margin: 0 0 20px;
+}
+
+
+/* =========================
+   PURCHASE BUTTON
+========================= */
+
+.icecream-card button {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px 8px;
+
+    background: #fffdf5;
+    color: #654536;
+
+    border: 2px solid #b9916d;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.icecream-card button:hover {
+    background: #ffe5ac;
+    transform: scale(1.03);
+}
+
+.icecream-card button:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================
+   PURCHASE MESSAGE
+========================= */
+
+#purchaseMessage {
+    min-height: 24px;
+    margin: 20px 0 5px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.shop-note {
+    color: #94705b;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+    .icecream-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .icecream-box {
+        width: 94%;
+        padding: 75px 12px 20px;
+        margin-top: 25px;
+    }
+
+    .icecream-options {
+        gap: 10px;
+    }
+
+    .icecream-card {
+        padding: 15px 8px;
+    }
+
+    .icecream-icon {
+        font-size: 42px;
+    }
+
+    .icecream-card h3 {
+        font-size: 16px;
+    }
+
+    .icecream-card p {
+        font-size: 12px;
+    }
+
+    .icecream-card button {
+        font-size: 11px;
+    }
+}
+
+
+/* Fix screen layout */
+
+.icecream-screen {
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: auto;
+}
+
+/* Fix header */
+
+.icecream-screen .main-island-header {
+    width: 95%;
+    max-width: 1400px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+    margin: 10px auto;
+}
+
+.icecream-screen .main-island-header h1 {
+    font-size: clamp(18px, 2vw, 26px);
+    margin: 0;
+    flex: 1;
+    text-align: center;
+}
+
+/* Reduce shop height */
+
+.icecream-box {
+    margin: auto;
+    padding: 60px 25px 15px;
+    flex-shrink: 0;
+}
+
+.shop-awning {
+    height: 40px;
+}
+
+.icecream-box h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.shop-instruction {
+    margin: 0 0 20px;
+}
+
+.icecream-card {
+    padding: 15px 12px;
+}
+
+.icecream-icon {
+    font-size: 50px;
+    margin-bottom: 5px;
+    line-height: 1.1;
+}
+
+.icecream-card h3 {
+    margin: 5px 0 8px;
+}
+
+.icecream-card p {
+    margin: 0 0 12px;
+}
+
+#purchaseMessage {
+    min-height: 20px;
+    margin: 10px 0 0;
+}
+
+.shop-note {
+    margin: 5px 0 0;
+}
+
+/* COMPACT SHOP FOR SHORT SCREENS */
+
+@media (max-height: 750px) and (min-width: 901px) {
+    .icecream-box {
+        padding: 48px 20px 12px;
+    }
+
+    .shop-awning {
+        height: 32px;
+    }
+
+    .icecream-box h2 {
+        font-size: 24px;
+    }
+
+    .shop-instruction {
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    .icecream-card {
+        padding: 12px 10px;
+    }
+
+    .icecream-icon {
+        font-size: 40px;
+    }
+
+    .icecream-card h3 {
+        font-size: 17px;
+    }
+
+    .icecream-card p {
+        font-size: 13px;
+    }
+
+    .icecream-card button {
+        padding: 8px;
+    }
+}

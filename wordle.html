@@ -1,36 +1,82 @@
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset=""UTF-8>
+        <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Wordle Game</title>
+
+        <title data-i18n="wordleGame">Wordle Game</title>
+
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/wordle.css">
-
     </head>
+
     <body>
-        <main class="turtle-wordle-screen">
+        <main class="wordle-screen">
+
+            <!-- Header -->
             <header class="main-island-header">
-                <button onclick="window.location.href='island.html'">
-                    Back 
+
+                <button onclick="window.location.href='island.html'"
+                    data-i18n="back">
+                    ← Back
                 </button>
 
-                <h1>TropiQuest - Wordle</h1>
+                <h1 data-i18n="tropiQuestWordle">
+                    TropiQuest - Wordle
+                </h1>
 
-                <div class="coin-display">
-                    🪙 <span id="coinCount" class="coin-amount">500</span>
+                <div class="header-right">
+
+                    <div class="coin-display">
+                        🪙 <span id="coinCount" class="coin-amount">500</span>
+                    </div>
+
+                    <button id="openBackpack" class="backpack-btn"
+                        aria-label="Backpack">
+                        🎒
+                    </button>
+
+                    <div class="language-switch">
+                        <button onclick="changeLanguage('en')">EN</button>
+                        <button onclick="changeLanguage('ko')">한국어</button>
+                    </div>
+
                 </div>
+
             </header>
 
+            <!-- Wordle Game Board -->
             <div id="gameBoard"></div>
-            <input type="text" id="guessInput" maxlength="5">
+
+            <!-- Guess Input -->
+            <input type="text"
+                id="guessInput"
+                maxlength="5"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter a five-letter word"
+                data-i18n-placeholder="enterGuess">
+
+            <!-- Game Buttons -->
             <div class="wordle-buttons">
-                <button id="guessBtn">Guess</button>  
-                <button id="restartBtn">Restart</button> 
+
+                <button id="guessBtn" data-i18n="guess">
+                    Guess
+                </button>
+
+                <button id="restartBtn" data-i18n="restart">
+                    Restart
+                </button>
+
             </div>
-             
+
         </main>
+
+        <script src="js/language.js"></script>
         <script src="js/main.js"></script>
+        <script src="js/backpack.js"></script>
         <script src="js/wordle.js"></script>
+
     </body>
 </html>
