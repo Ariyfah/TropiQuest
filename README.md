@@ -274,7 +274,8 @@ The website was tested locally before being uploaded to GitHub and deployed to R
 
 ## 15. License
 
-Copyright (c) 2026 Ariyfah
+Copyright (c) 2026 Ariyfah.
+
 This project is licensed under the GNU General Public License v3.0.
  
 See the [LICENSE](LICENSE) file for details.
