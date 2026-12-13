@@ -9,6 +9,7 @@ const defaultAccounts = [
         username: "test",
         password: "test123",
         coins: 500,
+        riverHighScore: 0,
         inventory: {
             Vanilla: 1,
             Chocolate: 1
@@ -19,13 +20,39 @@ const defaultAccounts = [
         username: "admin",
         password: "admin123",
         coins: 5000,
+        riverHighScore: 1500,
         inventory: {
             Vanilla: 3,
             Chocolate: 3,
             Strawberry: 3,
             MintChoc: 3
         },
-        decorations: []
+        decorations: [
+            {
+                id: "demo1",
+                type: "PalmTree",
+                x: 20,
+                y: 50
+            },
+            {
+                id: "demo2",
+                type: "Flowers",
+                x: 35,
+                y: 75
+            },
+            {
+                id: "demo3",
+                type: "Bench",
+                x: 65,
+                y: 65
+            },
+            {
+                id: "demo4",
+                type: "BeachHut",
+                x: 78,
+                y: 48
+            }
+        ]
     }
 ];
 
